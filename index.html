@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VĨ LƯƠNG BUSINESS - Code Tổng</title>
+<style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#eef2f7;padding-bottom:90px}header{background:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:9;box-shadow:0 2px 10px #0001}.logo{font-weight:900;background:linear-gradient(90deg,#2563eb,#9333ea,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:20px}.card{background:#fff;margin:12px;border-radius:18px;padding:14px;box-shadow:0 2px 12px #0001}input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}button{border:0;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer}.btn{background:linear-gradient(90deg,#2563eb,#9333ea,#ec4899);color:#fff;width:100%}.btn2{background:#eef2ff}.row{display:flex;gap:8px}.row>*{flex:1}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #eee;z-index:10}nav button{background:none;font-size:12px}.hidden{display:none}.order{border:1px solid #eee;border-radius:14px;padding:10px;margin-top:10px}.switch{width:50px;height:28px;background:#ccc;border-radius:20px;position:relative;display:inline-block}.switch.on{background:#7c3aed}.switch:after{content:'';position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:3px;left:3px}.switch.on:after{left:25px}#voiceBtn{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed 45%, #db2777 100%);box-shadow:0 10px 25px rgba(124,58,237,.45), inset 0 -6px 12px rgba(0,0,0,.25), inset 0 4px 8px rgba(255,255,255,.4);color:#fff;font-size:30px;position:fixed;bottom:90px;right:16px;z-index:20;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.6);transition:transform .2s;transform-style:preserve-3d}#voiceBtn:active{transform:scale(.92) rotateX(10deg)}#voiceBtn.listening{animation:mic3d 1s ease-in-out infinite, micShake .15s ease-in-out infinite, micRing 1.2s ease-out infinite}@keyframes mic3d{0%{transform:rotateY(0deg) scale(1) translateY(0)}50%{transform:rotateY(180deg) scale(1.12) translateY(-4px)}100%{transform:rotateY(360deg) scale(1) translateY(0)}}@keyframes micShake{0%{margin-left:0}25%{margin-left:-1px}50%{margin-left:1px}75%{margin-left:-1px}100%{margin-left:0}}@keyframes micRing{0%{box-shadow:0 0 0 0 rgba(124,58,237,.5), 0 10px 25px rgba(124,58,237,.45)}100%{box-shadow:0 0 0 22px rgba(124,58,237,0), 0 10px 25px rgba(124,58,237,.45)}}#micWave{position:fixed;bottom:92px;right:18px;width:68px;height:68px;border-radius:50%;border:3px solid #a78bfa;opacity:0;pointer-events:none;z-index:19}#micWave.show{animation:waveOut 1s ease-out infinite}@keyframes waveOut{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.8);opacity:0}}#micStatus{position:fixed;bottom:170px;right:10px;background:#111;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;z-index:21;display:none;box-shadow:0 4px 15px #0003}.toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;z-index:99}iframe{width:100%;height:320px;border:1px solid #eee;border-radius:12px}.bank-box{display:none;background:#eef2ff;padding:12px;border-radius:12px;margin:6px 0;border:1px solid #c7d2fe}.bank-box.show{display:block}</style></head>
+<body>
+<header><div><div class="logo">VĨ LƯƠNG BUSINESS</div><small>Trần Vĩ Lương</small></div><div class="row"><button class="btn2" onclick="toggleQuick()">⬇️ Trạng thái</button><button class="btn2" onclick="showTab('cai-dat')">⚙️ Cài đặt</button></div></header>
+<div id="quickPanel" class="hidden"><div class="card"><b>⚡ Cài đặt nhanh - Quick Settings</b><div class="row" style="margin-top:10px"><button class="btn2">📶 Wifi</button><button class="btn2">🔆 Sáng</button><button class="btn2">📶 4G</button><button class="btn2">✈️ Máy bay</button></div><div class="row" style="margin-top:8px"><button class="btn" onclick="toggleAssistant()">✨ Trợ lý: BẬT / TẮT</button><button class="btn2" onclick="toggleQuick()">Đóng ▲</button></div></div></div>
+
+<div id="tab-tong-quan"><div class="card"><h3>📊 Tổng quan</h3><p>Tổng: <b id="sumTotal">0đ</b> • Cọc: <b id="sumDeposit">0đ</b> • Còn: <b id="sumRemain">0đ</b> • Lãi: <b id="sumProfit">0đ</b></p><p>Đơn: <span id="countAll">0</span></p><button onclick="speak('Tổng doanh thu là '+document.getElementById('sumTotal').innerText)">🔊 Đọc báo cáo</button></div><div class="card"><h3>⏰ Nhắc lịch</h3><div>Chưa có lịch giao.</div><button class="btn2" onclick="window.open('https://calendar.google.com/calendar/u/0/r/eventedit?text=Giao+máy+Vĩ+Lương','_blank')">📅 Đồng bộ Google Lịch</button></div></div>
+
+<div id="tab-don-hang" class="hidden"><div class="card"><h3>Tạo đơn hàng mới</h3>
+<button class="btn2" onclick="document.getElementById('aiBox').classList.toggle('hidden')">✨ Nhận diện & tạo đơn AI</button>
+<div id="aiBox" class="hidden"><button onclick="startVoiceOrder()" style="background:#f59e0b;color:#fff;width:100%;margin-top:6px">🎤 Nói tạo đơn</button><p><small>AI tự xóa form cũ rồi mới điền form mới.</small></p></div>
+<label>Khách hàng *</label><input id="fCustomer" placeholder="Tên khách hàng"><div id="custSuggest"></div>
+<label>Số điện thoại</label><input id="fPhone" placeholder="VD: 0795678923">
+<label>Địa chỉ giao hàng</label><input id="fAddress" placeholder="Số nhà, đường, phường/xã...">
+<label>Bảo hành (tháng)</label><input id="fWarranty" type="number" placeholder="VD: 12">
+<label>Tên / Model máy *</label><div class="row"><input id="fMachine" placeholder="VD: Máy may 1 kim" style="flex:1"><button class="btn2" onclick="document.getElementById('machineFile').click()" style="flex:none;width:56px;font-size:20px">📷</button></div><input type="file" id="machineFile" accept="image/*" class="hidden" onchange="previewMachine(this)"><img id="machinePreview" style="width:100%;border-radius:12px;display:none;margin-top:8px">
+<div class="row"><div><label>Giá bán *</label><input id="fPrice" placeholder="500000 -> 500.000"></div><div><label>Giá vốn</label><input id="fCost" placeholder="0"></div></div>
+<div class="row"><div><label>Phí vận chuyển</label><input id="fShip" placeholder="0"></div><div><label>Tiền cọc</label><input id="fDeposit" placeholder="0"></div></div>
+<label>Hình thức nhận cọc</label><select id="fPay1"></select><p id="bankHint" style="background:#eef2ff;padding:10px;border-radius:12px;font-weight:700;display:none"></p>
+<label>Ngày giao máy</label><input id="fDate" type="date"><label>Số tiền còn lại</label><input id="fRemain" readonly><label>Hình thức thanh toán còn lại</label><select id="fPay2"></select>
+<p><b>Tổng: <span id="calcTotal">0đ</span> • Cọc: <span id="calcDeposit">0đ</span> • Còn: <span id="calcRemain">0đ</span> • Lãi: <span id="calcProfit">0đ</span></b></p>
+<button class="btn" onclick="saveOrder()">💾 Lưu đơn hàng</button></div>
+<div class="card"><h3>Danh sách đơn (<span id="orderCount">0</span>)</h3><input placeholder="Tìm mã đơn, khách, máy..." oninput="renderOrders(this.value)"><div id="orderList"></div></div></div>
+
+<div id="tab-kho" class="hidden"><div class="card"><h3>Thêm máy vào kho</h3><input id="sName" placeholder="VD: Máy may 1 kim"><input id="sBrand" placeholder="VD: Juki"><div class="row"><input id="sCost" type="number" placeholder="Giá vốn"><input id="sPrice" type="number" placeholder="Giá bán"><input id="sQty" type="number" value="1"></div><button class="btn" onclick="saveStock()">Lưu kho máy</button></div><div class="card"><h3>Kho máy (<span id="stockCount">0</span>)</h3><div id="stockList">Chưa có máy.</div></div></div>
+
+<div id="tab-khach" class="hidden"><div class="card"><h3>👥 Khách hàng - Tag + Zalo</h3><input id="newCust" placeholder="Tên khách mới"><button class="btn" onclick="addCustomer()">+ Thêm khách</button><div id="custList"></div></div></div>
+
+<div id="tab-tro-ly" class="hidden">
+<div class="card"><h3>✨ Trợ lý AI Vĩ Lương</h3><div class="row"><button class="btn2" onclick="toggleAssistant()">🟧 Tắt / Bật</button><button class="btn2" onclick="toggleSpeak()">🔊 Đọc: <span id="speakState">Bật</span></button><button class="btn2" onclick="clearChat()">Xóa chat</button></div><div id="chatBox" style="height:200px;overflow:auto;border:1px solid #eee;border-radius:12px;padding:8px;margin-top:8px"></div><div class="row" style="margin-top:8px"><input id="chatInput" placeholder="VD: Mở bài Anh Nhớ Em Tuấn Hưng / Chỗ nào bán máy may rẻ / Biti's ở đâu / Gọi cho anh Tuấn / Đọc thông báo / Thời tiết"><button class="btn2" onclick="sendChat()">Gửi</button></div><button class="btn2" onclick="startVoiceChat()" style="width:100%;margin-top:6px">🎤 Nói với trợ lý</button></div><div id="assistantResult"></div></div>
+
+<div id="tab-thong-bao" class="hidden"><div class="card"><h3>🔔 Đọc thông báo</h3><button class="btn" onclick="requestNotify()">🔔 Cấp quyền đọc thông báo</button><p id="notifyState">Trạng thái: Chưa cấp quyền</p><button class="btn2" onclick="testNotify()">+ Thử: Chuyển khoản 5.000.000đ (Đọc to)</button><button class="btn2" onclick="testNotify2()">+ Thử: Tin nhắn Zalo của Mẹ</button><button class="btn2" onclick="speak('Khoảng 1 tiếng tới có thể có mưa giông, anh nhớ che máy')">🌦️ Thử báo sắp mưa</button></div><div class="card"><h3>🌦️ Thời tiết</h3><p>Bình Trị Đông, TP.HCM • 31°C</p><button class="btn2" onclick="speak('Hôm nay Hồ Chí Minh 31 độ, khoảng 1 tiếng tới có thể có mưa')">🔊 Nghe thử dự báo</button></div></div>
+
+<div id="tab-cai-dat" class="hidden">
+<div class="card" id="assistantSettings"><h3>⚙️ Cài đặt Trợ lý</h3>
+<p>Trợ lý: <b id="asStatus">🟢 Đang Bật</b> <span class="switch on" onclick="this.classList.toggle('on');toggleAs('on',this)"></span></p>
+<p>Hoạt động trên màn hình khóa <span class="switch on" onclick="this.classList.toggle('on');toggleAs('lock',this)"></span></p>
+<p>Bỏ qua tối ưu pin <span class="switch on" onclick="this.classList.toggle('on');toggleAs('battery',this)"></span></p>
+<p>Đánh thức trợ lý bất kỳ nơi đâu <span class="switch on" onclick="this.classList.toggle('on');toggleAs('anywhere',this)"></span></p>
+<label>Đặt lệnh đánh thức bằng giọng nói</label><input id="wakeInput" value="ok trợ lý"><div class="row"><button class="btn2" onclick="saveWake()">💾 Lưu lệnh</button><button class="btn2" onclick="testWake()">🔊 Nghe thử</button></div><p id="wakeSaved">Lệnh hiện tại: "ok trợ lý"</p></div>
+<div class="card"><h3>Chữ ký: Trần Vĩ Lương</h3><input type="file" accept="image/*" onchange="previewImg(this,'sigPreview')"><img id="sigPreview" style="width:180px;display:none"></div>
+<div class="card"><h3>💳 Tài khoản ngân hàng nhận cọc</h3><label>Chọn ngân hàng - Gõ để gợi ý</label><input id="shopBank" list="bankList" placeholder="Gõ: Vietcombank..."><datalist id="bankList"><option value="Vietcombank 🏦"></option><option value="Techcombank"></option><option value="MB Bank"></option><option value="ACB"></option><option value="VPBank"></option><option value="BIDV"></option><option value="Agribank"></option><option value="Sacombank"></option><option value="TPBank"></option><option value="VietinBank"></option></datalist><input id="shopBankNum" placeholder="Số tài khoản"><input id="shopBankName" placeholder="Tên chủ TK - Trần Vĩ Lương" value="Trần Vĩ Lương"><p id="savedBankText" style="color:green;font-weight:700"></p><button class="btn2" onclick="saveShopBank()">Lưu TK ngân hàng</button><p><small>Lưu 1 lần, qua Tạo đơn chọn Chuyển khoản là tự nhớ.</small></p></div>
+<div class="card"><h3>Giọng nói</h3><label>Tốc độ: <span id="rateTxt">1.06x</span></label><input type="range" min="50" max="150" value="106" id="voiceRate" oninput="document.getElementById('rateTxt').innerText=(this.value/100)+'x'"><button class="btn2" onclick="speak('Alo alo, trợ lý Vĩ Lương nghe đây')">🔊 Nghe thử</button></div><div class="card"><h3>Lịch sử xóa đơn</h3><div id="deletedList">Chưa có đơn bị xóa.</div></div></div>
+
+<div id="printModal" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:100;overflow:auto"><div class="card" style="margin:20px"><h3 id="printTitle">Xem & In phiếu</h3><div id="receiptBody"></div><div class="row"><button class="btn" onclick="window.print()">🖨️ In phiếu</button><button class="btn2" onclick="document.getElementById('printModal').classList.add('hidden')">Đóng</button></div></div></div>
+<div id="exportModal" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:200"><div class="card" style="margin:80px 20px"><h3>Xuất file <span id="exportCode"></span><button style="float:right" onclick="closeExport()">Đóng</button></h3><button class="btn2" style="width:100%;margin:4px 0" onclick="exportPDF()">📄 Lưu PDF</button><button class="btn2" style="width:100%;margin:4px 0" onclick="openPrint(currentOrder&&currentOrder.id)">🖨️ Xem & In phiếu</button><button class="btn2" style="width:100%;margin:4px 0" onclick="exportWord()">📝 Word</button><button class="btn2" style="width:100%;margin:4px 0" onclick="exportExcel()">📊 Excel</button></div></div>
+
+<div id="micWave"></div>
+<div id="micStatus">🎤 Đang nghe...</div>
+<button id="voiceBtn" title="Bấm để nói với trợ lý">🎙️</button>
+
+<nav><button onclick="showTab('tong-quan')">📊<br>Tổng quan</button><button onclick="showTab('don-hang')">🧾<br>Đơn hàng</button><button onclick="showTab('kho')">🏭<br>Kho</button><button onclick="showTab('khach')">👥<br>Khách</button><button onclick="showTab('tro-ly')">✨<br>Trợ lý</button><button onclick="showTab('thong-bao')">🔔<br>Đọc TB</button><button onclick="showTab('cai-dat')">⚙️<br>Cài đặt</button></nav>
+
+<script>
+let orders=JSON.parse(localStorage.getItem('vl_orders')||'[]'),stocks=JSON.parse(localStorage.getItem('vl_stocks')||'[]'),customers=JSON.parse(localStorage.getItem('vl_cust')||'["Khách lẻ"]'),deleted=[],currentOrder=null,speakOn=true;
+function getArr(k){ try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]} }
+function setArr(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+function fmtN(n){ return Number(String(n||0).replace(/\D/g,'')||0).toLocaleString('vi-VN')+' đ'; }
+function toast(m){let d=document.createElement('div');d.className='toast';d.innerText=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function showTab(t){document.querySelectorAll('[id^="tab-"]').forEach(e=>e.classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden')}
+function speak(text){
+  if(!speakOn)return;
+  if(text && text.includes('anh không hỏi nữa'))return;
+  try{
+    if(window.AndroidNative && window.AndroidNative.speakNative){
+      window.AndroidNative.speakNative(String(text));
+      return;
+    }
+    speechSynthesis.cancel();
+    let u=new SpeechSynthesisUtterance(text);
+    u.lang='vi-VN';
+    u.rate=(document.getElementById('voiceRate')?.value||106)/100;
+    u.volume=Number(localStorage.getItem('vl_assistant_vol')||'0.9');
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function parseMoney(v){return Number(String(v||'').replace(/[^\d]/g,''))||0}
+function fmtV(n){return n.toLocaleString('vi-VN')+'đ'}
+function calc(){let p=parseMoney(document.getElementById('fPrice').value),c=parseMoney(document.getElementById('fCost').value),s=parseMoney(document.getElementById('fShip').value),d=parseMoney(document.getElementById('fDeposit').value);let total=p+s,remain=total-d;document.getElementById('calcTotal').innerText=fmtV(total);document.getElementById('calcDeposit').innerText=fmtV(d);document.getElementById('calcRemain').innerText=fmtV(remain);document.getElementById('calcProfit').innerText=fmtV(total-c-s);document.getElementById('fRemain').value=remain?remain.toLocaleString('vi-VN'):'0'}
+['fPrice','fCost','fShip','fDeposit'].forEach(id=>{let e=document.getElementById(id);e.addEventListener('input',()=>{let n=parseMoney(e.value);e.value=n?n.toLocaleString('vi-VN'):'';calc()})});
+function clearOrderForm(){['fCustomer','fPhone','fAddress','fWarranty','fMachine','fPrice','fCost','fShip','fDeposit'].forEach(id=>{let e=document.getElementById(id);if(e)e.value=''});calc()}
+function previewImg(inp,id){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let img=document.getElementById(id);img.src=e.target.result;img.style.display='block'};r.readAsDataURL(f)}
+function previewMachine(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let img=document.getElementById('machinePreview');img.src=e.target.result;img.style.display='block';toast('Đã tải hình ảnh máy')};r.readAsDataURL(f)}
+function getCustDB(){try{return JSON.parse(localStorage.getItem('vl_cust_db')||'[]')}catch(e){return[]}}
+function saveCustDB(db){localStorage.setItem('vl_cust_db',JSON.stringify(db))}
+function openZalo(phone,name){let clean=String(phone).replace(/[^\d]/g,'');toast('Đang mở Zalo của '+name);speak('Đang mở Zalo của '+name);window.open('https://zalo.me/'+clean,'_blank')}
+
+function saveOrder(){
+  let wVal=document.getElementById('fWarranty').value.trim(),pVal=document.getElementById('fPhone').value.trim();
+  let w=wVal?+wVal:12,p=pVal||'0795678923';
+  let b1Bank=document.getElementById('bankBox1_bank')?.value.trim()||'';
+  let b1Stk=document.getElementById('bankBox1_stk')?.value.trim()||'';
+  let b1Name=document.getElementById('bankBox1_name')?.value.trim().toUpperCase()||'';
+  let b2Bank=document.getElementById('bankBox2_bank')?.value.trim()||'';
+  let pay1Sel=document.getElementById('fPay1').value;
+  let pay2Sel=document.getElementById('fPay2').value;
+  let pay1Final=pay1Sel==='Chuyển khoản'&&b1Bank?('Chuyển khoản - '+b1Bank+(b1Stk?' - '+b1Stk:'')):pay1Sel;
+  let pay2Final=pay2Sel==='Chuyển khoản'&&b2Bank?('Chuyển khoản - '+b2Bank):pay2Sel;
+  if(pay1Sel==='Chuyển khoản'&&b1Bank&&b1Stk&&b1Name){
+    let allB=JSON.parse(localStorage.getItem('vl_bank_all')||'{}');
+    allB[b1Bank]={num:b1Stk,name:b1Name};
+    localStorage.setItem('vl_bank_all',JSON.stringify(allB));
+    localStorage.setItem('vl_bank',JSON.stringify({bank:b1Bank,num:b1Stk,name:b1Name}));
+  }
+  let o={id:'DH'+Date.now().toString().slice(-6),customer:document.getElementById('fCustomer').value||'Khách lẻ',phone:p,address:document.getElementById('fAddress').value||'Chưa có',machine:document.getElementById('fMachine').value||'Máy',warranty:w,price:parseMoney(document.getElementById('fPrice').value),deposit:parseMoney(document.getElementById('fDeposit').value),pay1:pay1Final,pay2:pay2Final,date:document.getElementById('fDate').value||new Date().toISOString().slice(0,10),img:document.getElementById('machinePreview').src||''};
+  o.total=o.price+parseMoney(document.getElementById('fShip').value);
+  o.remain=o.total-o.deposit;
+  orders.unshift(o);
+  localStorage.setItem('vl_orders',JSON.stringify(orders));
+
+  let db=getCustDB();
+  let found=db.find(c=>c.name.toLowerCase()===o.customer.toLowerCase()||c.phone===p);
+  if(found){found.phone=p;found.orders=(found.orders||0)+1}else{db.unshift({name:o.customer,phone:p,zalo:true,orders:1})}
+  saveCustDB(db);
+
+  let custList=getArr('vl_customers');
+  let cFound=custList.find(c=>((c.phone||'')===p&&p!=='')||c.name===o.customer);
+  if(!cFound){cFound={id:Date.now(),name:o.customer,phone:p,machines:[]};custList.unshift(cFound)}
+  if(o.machine&&!cFound.machines.includes(o.machine))cFound.machines.push(o.machine);
+  setArr('vl_customers',custList);
+
+  renderOrders();updateStats();renderCust();renderKhach();
+  toast('Đã lưu đơn '+o.id+' - Đã Tag khách '+o.customer);
+  speak('Đã lưu đơn cho khách '+o.customer);
+}
+
+function renderOrders(f=''){document.getElementById('orderCount').innerText=orders.length;document.getElementById('orderList').innerHTML=orders.filter(o=>(o.customer+o.machine+o.id).toLowerCase().includes(f.toLowerCase())).map(o=>`<div class="order"><b>#${o.id} • ${o.customer}</b><br><small>${o.machine} • Giao: ${o.date} • BH: ${o.warranty} tháng</small><br><small>Tổng: ${fmtV(o.total)} • Cọc: ${fmtV(o.deposit)} (${o.pay1}) • Còn: ${fmtV(o.remain)}</small>${o.img?`<br><img src="${o.img}" style="width:100%;border-radius:10px">`:''}<div class="row" style="margin-top:8px"><button class="btn2" onclick="openPrint('${o.id}')">🖨️ In</button><button class="btn2" onclick="openExport('${o.id}')">📄 Xuất</button><button class="btn2" onclick="deleteOrder('${o.id}')">🗑️ Xóa</button></div></div>`).join('')||'Chưa có đơn.'}
+function deleteOrder(id){if(!confirm('Xóa đơn này?'))return;let i=orders.findIndex(o=>o.id==id);if(i>=0){deleted.unshift(orders.splice(i,1)[0]);document.getElementById('deletedList').innerText='Đã xóa '+deleted[0].id}localStorage.setItem('vl_orders',JSON.stringify(orders));renderOrders();updateStats()}
+function updateStats(){let t=orders.reduce((a,o)=>a+o.total,0),d=orders.reduce((a,o)=>a+o.deposit,0);document.getElementById('sumTotal').innerText=fmtV(t);document.getElementById('sumDeposit').innerText=fmtV(d);document.getElementById('sumRemain').innerText=fmtV(t-d);document.getElementById('sumProfit').innerText=fmtV(t-d);document.getElementById('countAll').innerText=orders.length}
+function saveStock(){let s={name:document.getElementById('sName').value||'Máy',brand:document.getElementById('sBrand').value,price:document.getElementById('sPrice').value,qty:document.getElementById('sQty').value,image:window.__wareImg||''};stocks.unshift(s);localStorage.setItem('vl_stocks',JSON.stringify(stocks));window.__wareImg=null;renderStock();toast('Đã lưu kho')}
+function renderStock(){document.getElementById('stockCount').innerText=stocks.length;document.getElementById('stockList').innerHTML=stocks.map(s=>`<div class="order"><b>${s.name}</b> - ${s.brand} - Giá: ${s.price} - Tồn: ${s.qty}${s.image?`<br><img src="${s.image}" style="width:90px;height:90px;object-fit:cover;border-radius:8px;margin-top:6px">`:''}</div>`).join('')||'Chưa có máy.'}
+function addCustomer(){let v=document.getElementById('newCust').value.trim();if(!v)return;let db=getCustDB();db.unshift({name:v,phone:'',zalo:true,orders:0});saveCustDB(db);renderCust();toast('Đã thêm khách')}
+function renderCust(){let db=getCustDB();let box=document.getElementById('custList');if(!box)return;box.innerHTML=db.map(c=>`<div class="order" style="display:flex;justify-content:space-between;align-items:center"><div onclick="document.getElementById('fCustomer').value='${c.name}';document.getElementById('fPhone').value='${c.phone}';showTab('don-hang')"><b>🏷️ ${c.name}</b> ${c.zalo?'💬':''}<br><small>📞 ${c.phone||'Chưa có SĐT'} • ${c.orders||0} đơn</small></div>${c.phone?`<button class="btn2" onclick="openZalo('${c.phone}','${c.name}')">💬 Zalo</button>`:''}</div>`).join('')||'Chưa có khách.'}
+function renderKhach(){let tab=document.getElementById('tab-khach');if(!tab)return;let customers=getArr('vl_customers');if(!customers.length)return;let old=document.getElementById('vlKhachAuto');if(old)old.remove();let div=document.createElement('div');div.id='vlKhachAuto';div.innerHTML=customers.map(c=>`<div class="order" style="display:flex;justify-content:space-between;align-items:center"><div><b>${c.name}</b><br><small>📱 ${c.phone||''}</small><br><small>🛠️ Máy đã mua: ${(c.machines||[]).join(', ')}</small></div><button onclick="window.open('https://zalo.me/${(c.phone||'').replace(/\D/g,'')}','_blank')" style="background:#008fe5;color:#fff;border:0;padding:10px;border-radius:50%;font-size:20px">💬</button></div>`).join('');tab.appendChild(div)}
+
+const BANKS=[
+  {n:'Vietcombank', bin:'970436', code:'VCB'}, {n:'VietinBank', bin:'970415', code:'CTG'}, {n:'BIDV', bin:'970418', code:'BID'},
+  {n:'Agribank', bin:'970405', code:'AGR'}, {n:'MB Bank', bin:'970422', code:'MB'}, {n:'Techcombank', bin:'970407', code:'TCB'},
+  {n:'ACB', bin:'970416', code:'ACB'}, {n:'VPBank', bin:'970432', code:'VPB'}, {n:'TPBank', bin:'970423', code:'TPB'},
+  {n:'Sacombank', bin:'970403', code:'STB'}, {n:'HDBank', bin:'970437', code:'HDB'}, {n:'SHB', bin:'970443', code:'SHB'},
+  {n:'VIB', bin:'970441', code:'VIB'}, {n:'SeABank', bin:'970440', code:'SSB'}, {n:'MSB', bin:'970426', code:'MSB'},
+  {n:'OCB', bin:'970448', code:'OCB'}, {n:'Eximbank', bin:'970431', code:'EIB'}, {n:'LienVietPostBank', bin:'970449', code:'LPB'},
+  {n:'NCB', bin:'970419', code:'NCB'}, {n:'ABBANK', bin:'970425', code:'ABB'}, {n:'Bac A Bank', bin:'970409', code:'BAB'},
+  {n:'VietBank', bin:'970433', code:'VBB'}, {n:'KienlongBank', bin:'970452', code:'KLB'}, {n:'Nam A Bank', bin:'970428', code:'NAB'},
+  {n:'SCB', bin:'970429', code:'SCB'}, {n:'PGBank', bin:'970430', code:'PGB'}, {n:'BVBank', bin:'970454', code:'BVB'},
+  {n:'Saigonbank', bin:'970400', code:'SGB'}, {n:'BaoViet Bank', bin:'970438', code:'BVB'}, {n:'PVcomBank', bin:'970412', code:'PVC'},
+  {n:'OceanBank', bin:'970414', code:'OCB'}, {n:'GPBank', bin:'970408', code:'GPB'}, {n:'CBBank', bin:'970444', code:'CBB'},
+  {n:'DongA Bank', bin:'970406', code:'DAB'}
+];
+function bankLogo(bin){return 'https://api.vietqr.io/image/'+bin+'-compact.png'}
+
+function buildPayUI(payId, boxId, label){
+  let pay=document.getElementById(payId);if(!pay||pay.dataset.bankBuilt)return;pay.dataset.bankBuilt='1';
+  pay.innerHTML='<option value="Tiền mặt">💵 Tiền mặt</option><option value="Chuyển khoản">💳 Chuyển khoản</option>';pay.value='Tiền mặt';
+  let old=document.getElementById(boxId);if(old)old.remove();
+  let box=document.createElement('div');box.id=boxId;box.className='bank-box';
+  box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>🏦 Chọn ngân hàng - ${label}</b><span style="font-size:12px;background:#fff;padding:4px 8px;border-radius:20px">Có logo</span></div><input id="${boxId}_search" placeholder="🔍 Tìm ngân hàng: Vietcombank, ACB, MB..." style="margin:8px 0"><div id="${boxId}_list" style="display:flex;flex-wrap:wrap;gap:6px;max-height:200px;overflow:auto;background:#fff;padding:8px;border-radius:10px"></div><div id="${boxId}_selected" style="display:none;margin-top:8px;background:#fff;border:1px solid #22c55e;padding:10px;border-radius:10px;align-items:center;gap:10px"></div><input id="${boxId}_bank" placeholder="Ngân hàng đã chọn" style="margin-top:8px;background:#f8fafc"><input id="${boxId}_stk" placeholder="Số TK - VD: 269838" inputmode="numeric"><input id="${boxId}_name" placeholder="Tên TK - VD: TRAN VI LUONG" style="text-transform:uppercase"><div style="display:flex;gap:6px;margin-top:6px"><button type="button" id="${boxId}_save" style="flex:1;background:#2563eb;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:700">💾 Lưu STK</button><button type="button" id="${boxId}_copy" style="flex:1;background:#fff;border:1px solid #2563eb;color:#2563eb;padding:10px;border-radius:10px;font-weight:700">📋 Copy gửi khách</button></div>`;
+  pay.parentNode.insertBefore(box, pay.nextSibling);
+  let listEl=box.querySelector('#'+boxId+'_list'),searchEl=box.querySelector('#'+boxId+'_search'),bankInp=box.querySelector('#'+boxId+'_bank'),stkInp=box.querySelector('#'+boxId+'_stk'),nameInp=box.querySelector('#'+boxId+'_name'),selEl=box.querySelector('#'+boxId+'_selected');
+  let savedAll=JSON.parse(localStorage.getItem('vl_bank_all')||'{}');
+  function fillSavedForBank(bName){let info=savedAll[bName];if(info){stkInp.value=info.num||'';nameInp.value=info.name||''}}
+  function renderBanks(filter){
+    let list=BANKS.filter(b=>!filter||b.n.toLowerCase().includes(filter.toLowerCase())||b.code.toLowerCase().includes(filter.toLowerCase()));
+    listEl.innerHTML=list.map(b=>`<button type="button" data-bank="${b.n}" data-bin="${b.bin}" style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e2e8f0;padding:6px 8px;border-radius:20px;font-size:13px;font-weight:700"><img src="${bankLogo(b.bin)}" onerror="this.style.display='none'" style="width:22px;height:22px;object-fit:contain;border-radius:50%;background:#fff">${b.n}</button>`).join('');
+    listEl.querySelectorAll('[data-bank]').forEach(btn=>{btn.onclick=()=>{bankInp.value=btn.dataset.bank;selEl.style.display='flex';selEl.innerHTML=`<img src="${bankLogo(btn.dataset.bin)}" style="width:36px;height:36px;object-fit:contain;border-radius:8px;background:#fff"><div><b>${btn.dataset.bank}</b><br><small>Đã chọn ngân hàng này</small></div>`;fillSavedForBank(btn.dataset.bank)}});
+  }
+  renderBanks('');
+  searchEl.addEventListener('input',()=>renderBanks(searchEl.value));
+  bankInp.addEventListener('input',()=>fillSavedForBank(bankInp.value.trim()));
+  nameInp.addEventListener('input',()=>{nameInp.value=nameInp.value.toUpperCase()});
+  box.querySelector('#'+boxId+'_save').onclick=()=>{let b=bankInp.value.trim(),n=stkInp.value.trim(),nm=nameInp.value.trim().toUpperCase();if(!b||!n||!nm){alert('Anh nhập đủ: Ngân hàng + Số TK + Tên TK');return}savedAll[b]={num:n,name:nm};localStorage.setItem('vl_bank_all',JSON.stringify(savedAll));localStorage.setItem('vl_bank',JSON.stringify({bank:b,num:n,name:nm}));alert('Đã lưu: '+b+' - STK '+n)};
+  box.querySelector('#'+boxId+'_copy').onclick=()=>{let b=bankInp.value.trim(),n=stkInp.value.trim(),nm=nameInp.value.trim().toUpperCase();if(!b||!n||!nm){alert('Anh nhập đủ đã');return}let txt='Anh/chị chuyển khoản giúp em nhé:\nNgân hàng: '+b+'\nSTK: '+n+'\nChủ TK: '+nm;if(window.AndroidNative&&window.AndroidNative.setClipboard){window.AndroidNative.setClipboard(txt);alert('Đã copy rồi')}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>alert('Đã copy rồi'))}};
+  pay.onchange=()=>{box.classList.toggle('show', pay.value==='Chuyển khoản')};
+}
+
+function buildPhieu(o){
+  let sig=localStorage.getItem('vl_signature')||localStorage.getItem('vl_sign')||o.signature||'';
+  let date=o.date||o.deliveryDate||'2026-12-05';
+  let img=o.img||o.image||o.photo||'';
+  let bank=JSON.parse(localStorage.getItem('vl_bank')||'{}');
+  let bankObj=BANKS.find(b=>b.n===bank.bank);
+  return `<html><head><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;padding:24px 28px}h1{font-size:36px;line-height:1.15;font-weight:800}.top{display:flex;justify-content:space-between}.logo{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#ec4899);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.logo span{font-size:11px;letter-spacing:2px}.info{margin-top:20px;font-size:20px;line-height:1.75}.prod-img img{width:125px;height:165px;object-fit:cover;border-radius:10px}hr{margin:16px 0}.money{font-size:21px;line-height:1.75;font-weight:800}.sign{text-align:right;margin-top:28px}.sign img{width:220px;max-height:200px}@media print{@page{size:A4;margin:12mm}body{padding:0}}</style></head><body><div class="top"><h1>PHIẾU BÁN HÀNG — VĨ<br>LƯƠNG BUSINESS</h1><div class="logo"><div>◉</div><span>VL</span></div></div><div class="info"><div><b>Mã đơn:</b> ${o.code||'#'+o.id} • <b>Ngày giao:</b> ${date}</div><div><b>Khách hàng:</b> ${(o.customer||o.name||'').toUpperCase()} (${o.phone||''})</div><div><b>Địa chỉ:</b> ${o.address||''}</div><div><b>Máy:</b> ${o.machine||o.product||''}</div></div>${img?`<div class="prod-img"><img src="${img}"></div>`:''}<hr><div class="money"><div>Tổng tiền: ${fmtN(o.total||o.price)}</div><div>Đã cọc/thanh toán: ${fmtN(o.deposit)} <span>(${o.pay1||'Tiền mặt'}${bank.bank?' - '+bank.bank+' - '+bank.num:''})</span></div><div>Còn lại: ${fmtN(o.remain)} <span>(${o.pay2||'Tiền mặt'})</span></div></div>${bank.bank&&bankObj?`<div style="margin-top:12px;display:flex;align-items:center;gap:10px;background:#f8fafc;padding:10px;border-radius:10px"><img src="${bankLogo(bankObj.bin)}" style="width:40px;height:40px;object-fit:contain"><div><b>${bank.bank}</b><br>STK: ${bank.num} - ${bank.name}</div></div>`:''}<div class="sign"><div><b>Người lập phiếu / Xác nhận</b></div>${sig?`<img src="${sig}">`:'<div style="height:160px"></div>'}<div><b>Trần Vĩ Lương</b></div></div></body></html>`;
+}
+
+function openPrint(id){let o=orders.find(x=>x.id==id)||orders[0];if(!o){toast('Chưa có đơn');return}currentOrder=o;document.getElementById('exportModal').classList.add('hidden');document.getElementById('printTitle').innerText='Xem & In phiếu - #'+o.id;document.getElementById('receiptBody').innerHTML=`Mã: #${o.id}<br>Khách: ${o.customer} (${o.phone})<br>Địa chỉ: ${o.address}<br>Máy: ${o.machine} - BH: ${o.warranty} tháng<br><b>Tổng: ${fmtV(o.total)}</b><br>Cọc: ${fmtV(o.deposit)} (${o.pay1})<br>Còn: ${fmtV(o.remain)} (${o.pay2})<br><br>Người lập: <b>Trần Vĩ Lương</b>`;document.getElementById('printModal').classList.remove('hidden')}
+window.printOrderFinal=function(orderId){let o=orders.find(x=>String(x.id)===String(orderId)||String(x.code)===String(orderId))||orders[0];if(!o)return alert('Không tìm thấy đơn');let w=window.open('', '_blank');if(!w)return alert('Cho phép pop-up rồi bấm In lại');w.document.write(buildPhieu(o));w.document.close();w.onload=()=>{setTimeout(()=>{w.focus();w.print();setTimeout(()=>{try{w.close()}catch(e){}},500)},400)}};
+document.addEventListener('click',e=>{let btn=e.target.closest('button');if(!btn)return;let txt=btn.innerText.trim();if(txt==='In'||txt.includes('In phiếu')||txt.includes('Lưu PDF')){e.preventDefault();e.stopPropagation();let m=document.body.innerText.match(/#DH\d+/);let found=m?orders.find(o=>(o.code||'').includes(m[0])):null;window.printOrderFinal(found?found.id:orders[0]?.id)}},true);
+document.addEventListener('change',e=>{let inp=e.target;if(inp.type==='file'){let near=inp.closest('div')?.innerText||'';if(near.includes('Chữ ký')){let f=inp.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{localStorage.setItem('vl_signature',rd.result);localStorage.setItem('vl_sign',rd.result);alert('Đã lưu chữ ký - In đơn nào cũng tự gắn')};rd.readAsDataURL(f)}}});
+
+function openExport(id){currentOrder=orders.find(x=>x.id==id);document.getElementById('printModal').classList.add('hidden');document.getElementById('exportCode').innerText='#'+id;document.getElementById('exportModal').classList.remove('hidden')}
+function closeExport(){document.getElementById('exportModal').classList.add('hidden')}
+function exportPDF(){toast('Đã lưu PDF - dùng In phiếu > Lưu thành PDF');window.print()}
+function exportWord(){if(!currentOrder)return;let b=new Blob(['<html><body><h1>PHIẾU - '+currentOrder.id+'</h1><p>Khách: '+currentOrder.customer+'<br>Máy: '+currentOrder.machine+'</p></body></html>'],{type:'application/msword'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='don-'+currentOrder.id+'.doc';a.click()}
+function exportExcel(){if(!currentOrder)return;let csv='Mã,Khách,Máy,Tổng,Cọc,Còn\n'+currentOrder.id+','+currentOrder.customer+','+currentOrder.machine+','+currentOrder.total+','+currentOrder.deposit+','+currentOrder.remain;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='don-'+currentOrder.id+'.csv';a.click()}
+
+async function requestNotify(){if(window.AndroidNative&&window.AndroidNative.openNotificationAccessSettings){window.AndroidNative.openNotificationAccessSettings();document.getElementById('notifyState').innerText='Trạng thái: Đã mở cài đặt quyền thông báo';speak('Vui lòng bật quyền đọc thông báo cho Vĩ Lương Business');return}let p=await Notification.requestPermission();document.getElementById('notifyState').innerText='Trạng thái: '+p;speak('Đã cấp quyền đọc thông báo')}
+function testNotify(){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance('Bạn vừa nhận chuyển khoản 5 triệu đồng từ Vietcombank');u.lang='vi-VN';speechSynthesis.speak(u)}
+function testNotify2(){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance('Tin nhắn Zalo của Mẹ: Con nhớ về sớm nhé');u.lang='vi-VN';speechSynthesis.speak(u)}
+function toggleQuick(){document.getElementById('quickPanel').classList.toggle('hidden')}
+function toggleAssistant(){toast('Trợ lý đã Bật - Nói Ok Trợ lý là nghe');speak('Trợ lý đã bật')}
+function toggleSpeak(){speakOn=!speakOn;document.getElementById('speakState').innerText=speakOn?'Bật':'Tắt'}
+function clearChat(){document.getElementById('chatBox').innerHTML=''}
+function addChat(t,mine){let b=document.getElementById('chatBox');b.innerHTML+=`<div style="text-align:${mine?'right':'left'};margin:6px 0"><span style="display:inline-block;padding:10px 14px;border-radius:16px;background:${mine?'linear-gradient(90deg,#2563eb,#ec4899)':'#f1f5f9'};color:${mine?'#fff':'#111'}">${t}</span></div>`;b.scrollTop=b.scrollHeight}
+function parsePrice(t){let m=t.match(/(\d+)\s*(triệu|tr|nghìn|k)/i);if(!m)return 0;let v=+m[1];if(m[2].toLowerCase().startsWith('triệu')||m[2].toLowerCase()=='tr')v*=1000000;if(m[2].toLowerCase()=='k'||m[2].toLowerCase()=='nghìn')v*=1000;return v}
+function saveShopBank(){let bank=document.getElementById('shopBank').value.trim(),num=document.getElementById('shopBankNum').value.trim(),name=document.getElementById('shopBankName').value.trim()||'Trần Vĩ Lương';if(!bank||!num){toast('Nhập đủ Ngân hàng + Số TK');return}localStorage.setItem('vl_bank',JSON.stringify({bank,num,name}));document.getElementById('savedBankText').innerText='✅ Đã lưu: '+bank+' - '+num+' - '+name;toast('Đã lưu TK ngân hàng');syncBankToOrder()}
+function syncBankToOrder(){let s=JSON.parse(localStorage.getItem('vl_bank')||'{}');if(!s.bank)return;let hint=document.getElementById('bankHint');hint.style.display='block';hint.innerText='💳 Nhận cọc qua: '+s.bank+' - STK: '+s.num+' - '+s.name}
+function toggleAs(k,el){let msg='';if(k==='on')msg=el.classList.contains('on')?'Trợ lý đã bật':'Trợ lý đã tắt';if(k==='lock')msg='Đã bật chạy trên màn hình khóa';if(k==='battery')msg='Đã bật bỏ qua tối ưu pin';if(k==='anywhere')msg='Đã bật đánh thức ở bất kỳ nơi đâu';toast(msg);speak(msg);if(k==='battery'&&window.AndroidNative&&window.AndroidNative.requestIgnoreBatteryOptimization){window.AndroidNative.requestIgnoreBatteryOptimization()}if(k==='on')document.getElementById('asStatus').innerText=el.classList.contains('on')?'🟢 Đang Bật':'🔴 Đang Tắt'}
+function saveWake(){let v=document.getElementById('wakeInput').value.trim().toLowerCase()||'ok trợ lý';localStorage.setItem('vl_wake',v);document.getElementById('wakeSaved').innerText='Lệnh hiện tại: "'+v+'" - Đã lưu';toast('Đã lưu lệnh: '+v);speak('Đã lưu lệnh đánh thức là '+v)}
+function testWake(){let v=localStorage.getItem('vl_wake')||'ok trợ lý';speak('Anh thử nói '+v+' đi, em đang nghe');startVoiceChat()}
+
+function parseOrderSmart(text){let t=' '+text.toLowerCase().replace(/,/g,' , ')+' ';let get=(keys,stopKeys)=>{for(let k of keys){let idx=t.indexOf(k);if(idx!==-1){let rest=t.slice(idx+k.length);let cut=rest.length;for(let s of stopKeys){let i=rest.indexOf(s);if(i!==-1&&i<cut)cut=i}let val=rest.slice(0,cut).replace(/ , /g,' ').trim().replace(/^(là|tên là|:|-|,)/,'').trim();if(val)return val}}return''};let phoneMatch=text.match(/(0\d{8,10})/);let phone=phoneMatch?phoneMatch[1]:'';let name=get([' khách ',' tên khách ',' tên ',' cho khách '],[' số điện thoại',' sdt',' điện thoại',' địa chỉ',' ở ',' máy ',' giá ',' bán ',' bảo hành',' cọc ']).replace(/\d+/g,'').trim();name=name.split(' ').map(w=>w?w[0].toUpperCase()+w.slice(1):'').join(' ');let addr=get([' địa chỉ ',' địa chỉ là ',' ở ',' giao ở ',' giao hàng ở '],[' máy ',' giá ',' bán ',' bảo hành',' cọc ',' số điện thoại',' sdt']).split(' ').map(w=>w?w[0].toUpperCase()+w.slice(1):'').join(' ');let machine=get([' máy ',' máy là ',' mua máy ',' lấy máy '],[' giá ',' bán ',' bảo hành',' cọc ',' số điện thoại',' địa chỉ']);if(machine.includes('không bảo hành'))machine=machine.replace('không bảo hành','').trim()||'Máy may 1 kim';if(machine)machine='Máy '+machine.replace(/^máy\s*/,'').trim();machine=machine.split(' ').map(w=>w?w[0].toUpperCase()+w.slice(1):'').join(' ');let price=parsePrice(text);let deposit=0;let cocMatch=text.toLowerCase().match(/cọc\s*(\d+)\s*(triệu|tr|nghìn|k|đồng)?/);if(cocMatch)deposit=parsePrice('cọc '+cocMatch[1]+' '+(cocMatch[2]||''));let bhMatch=text.toLowerCase().match(/bảo hành\s*(\d+)/);let warranty=bhMatch?bhMatch[1]:'';if(text.toLowerCase().includes('không bảo hành'))warranty='0';return{name,phone,addr,machine,price,deposit,warranty}}
+function playMusicSmart(song){song=(song||'anh nhớ em tuấn hưng').trim();let box=document.getElementById('assistantResult');if(!box)return;box.innerHTML=`<div class="card"><h3>🎵 Đang phát: ${song}</h3><audio id="musicAudio" controls autoplay style="width:100%;margin:8px 0"></audio><p id="musicStatus">Đang tìm bài hát...</p><div class="row"><button class="btn" onclick="window.open('https://www.youtube.com/results?search_query=${encodeURIComponent(song)}','_blank')">▶️ Mở trên YouTube</button><button class="btn2" onclick="window.open('https://zingmp3.vn/tim-kiem/tat-ca?q=${encodeURIComponent(song)}','_blank')">🎧 Zing MP3</button></div></div>`;fetch('https://itunes.apple.com/search?term='+encodeURIComponent(song)+'&media=music&limit=1&country=VN').then(r=>r.json()).then(d=>{let audio=document.getElementById('musicAudio'),st=document.getElementById('musicStatus');if(d.results&&d.results[0]&&d.results[0].previewUrl){audio.src=d.results[0].previewUrl;audio.play().catch(()=>{});st.innerText='✅ Đang phát bản nghe thử: '+d.results[0].trackName+' - '+d.results[0].artistName}else{st.innerText='Bấm Mở trên YouTube để nghe full nhé.'}}).catch(()=>{let st=document.getElementById('musicStatus');if(st)st.innerText='Mạng yếu, bấm Mở trên YouTube để nghe nhé.'})}
+function openBrowserLike(keyword){let box=document.getElementById('assistantResult');if(!box)return;let q=keyword||'áo nam đẹp';let shops=[{n:'Shopee - '+q,p:'Nhiều shop, giá rẻ, đánh giá thật',l:'https://shopee.vn/search?keyword='+encodeURIComponent(q)},{n:'TikTok Shop - '+q,p:'Video thật, mẫu hot',l:'https://www.tiktok.com/search?q='+encodeURIComponent(q)},{n:'Lazada - '+q,p:'Giao nhanh, đổi trả dễ',l:'https://www.lazada.vn/catalog/?q='+encodeURIComponent(q)},{n:'Google Map - Tìm quanh đây',p:'Tìm địa điểm gần anh',l:'https://www.google.com/maps/search/'+encodeURIComponent(q)}];let cards=shops.map(s=>`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid #eee;border-radius:14px;padding:10px;margin-top:8px"><div><b>${s.n}</b><br><small>${s.p}</small></div><button class="btn2" onclick="document.getElementById('miniWeb').src='${s.l}';document.getElementById('miniUrl').value='${s.l}'">Mở</button></div>`).join('');box.innerHTML=`<div class="card"><h3>🌐 Gợi ý nơi bán: ${q}</h3><div style="display:flex;gap:6px;background:#f1f5f9;padding:8px;border-radius:12px;align-items:center"><span>🔒</span><input id="miniUrl" value="https://www.bing.com/search?q=${encodeURIComponent(q)}" style="flex:1;margin:0"><button class="btn2" style="flex:none" onclick="document.getElementById('miniWeb').src=document.getElementById('miniUrl').value">Đi ➜</button></div><div class="row" style="margin-top:8px"><button class="btn2" onclick="document.getElementById('miniWeb').src='https://www.bing.com/search?q=${encodeURIComponent(q)}'">🔍 Bing</button><button class="btn2" onclick="window.open('https://www.google.com/search?q=${encodeURIComponent(q)}','_blank')">🌐 Mở Google</button></div><iframe id="miniWeb" src="https://www.bing.com/search?q=${encodeURIComponent(q)}" style="width:100%;height:380px;border:1px solid #eee;border-radius:12px;margin-top:10px"></iframe>${cards}</div>`}
+
+function handleVoiceCommand(text,isOrder){
+  addChat(text,true);let low=text.toLowerCase();
+  if(low.includes('mở bài')||low.includes('phát nhạc')||low.includes('nghe bài')||low.includes('mở bài hát')||low.includes('phát bài')){let q=text.replace(/mở bài hát|mở bài|phát nhạc|nghe bài|phát bài/gi,'').trim()||'anh nhớ em tuấn hưng';addChat('Đang mở bài '+q,false);speak('Đang mở bài '+q);playMusicSmart(q);return}
+  if(low.includes('gợi ý')||low.includes('nơi bán')||low.includes('chỗ nào bán')||low.includes('ở đâu bán')||low.includes('mua ở đâu')||low.includes('tìm mua')||low.includes('shop bán')||low.includes('chỗ bán')||low.includes('quán lẩu')||low.includes('ở đâu ngon')){let q=text.replace(/gợi ý|nơi bán|chỗ nào bán|ở đâu bán|mua ở đâu|tìm mua|shop bán|chỗ bán|cho anh|giúp anh|gợi ý nơi bán/gi,'').trim()||'áo nam đẹp';let msg='Em đã tìm thấy gợi ý cho '+q+' rồi, anh kéo xuống xem nhé.';addChat(msg,false);speak(msg);openBrowserLike(q);return}
+  if(low.includes('ở đâu')||low.includes('biti')){document.getElementById('assistantResult').innerHTML=`<div class="card"><h3>📍 Google Map</h3><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(text)}&output=embed"></iframe></div>`;addChat('Em đã nhúng Map.',false);speak('Đây là vị trí anh tìm');return}
+  if(low.includes('gọi cho')||low.includes('nhắn cho')){let name=text.replace(/gọi cho|nhắn cho/gi,'').trim()||'Khách';let db=getCustDB();let f=db.find(c=>c.name.toLowerCase().includes(name.toLowerCase()));let phone=f?f.phone:'0795678923';document.getElementById('assistantResult').innerHTML=`<div class="card"><h3>📞 ${name}</h3><p>SĐT: ${phone}</p><div class="row"><button class="btn" onclick="location.href='tel:${phone}'">📞 Gọi ngay</button><button class="btn2" onclick="location.href='sms:${phone}'">💬 Nhắn ngay</button><button class="btn2" onclick="openZalo('${phone}','${name}')">💬 Zalo</button></div></div>`;speak('Đã tìm thấy '+name);return}
+  if(low.includes('đọc thông báo')){let m='Bạn có thông báo mới: Chuyển khoản 5 triệu đồng từ Vietcombank. Tin nhắn Zalo của Mẹ: Con nhớ về sớm nhé';addChat(m,false);speak(m);return}
+  if(low.includes('thời tiết')||low.includes('mưa')){let m='Hôm nay Hồ Chí Minh 31 độ, khoảng 1 tiếng tới có thể có mưa giông, anh nhớ che máy';addChat(m,false);speak(m);return}
+  if(low.includes('tạo đơn')||isOrder){clearOrderForm();let p=parseOrderSmart(text);if(p.name)document.getElementById('fCustomer').value=p.name;if(p.phone)document.getElementById('fPhone').value=p.phone;if(p.addr)document.getElementById('fAddress').value=p.addr;if(p.machine)document.getElementById('fMachine').value=p.machine;if(p.price)document.getElementById('fPrice').value=p.price.toLocaleString('vi-VN');if(p.deposit)document.getElementById('fDeposit').value=p.deposit.toLocaleString('vi-VN');if(p.warranty!=='')document.getElementById('fWarranty').value=p.warranty;calc();showTab('don-hang');let msg='Em hiểu là: Khách '+(p.name||'Chưa nghe rõ')+', SĐT '+(p.phone||'Chưa có')+', Địa chỉ '+(p.addr||'Chưa có')+', Máy '+(p.machine||'Chưa có')+', Giá '+fmtV(p.price||0)+(p.deposit?', Cọc '+fmtV(p.deposit):'')+'. Anh kiểm tra rồi bấm Lưu đơn nhé.';addChat(msg,false);speak(msg);return}
+  if(low.includes('báo cáo')||low.includes('doanh thu')){let r='Hiện có '+orders.length+' đơn, tổng '+fmtV(orders.reduce((a,o)=>a+o.total,0));addChat(r,false);speak(r);return}
+  let r='Em nghe rồi: '+text;addChat(r,false);speak(r);
+}
+
+function sendChat(){let v=document.getElementById('chatInput').value;if(!v)return;handleVoiceCommand(v,false);document.getElementById('chatInput').value=''}
+let rec=null;
+window.startVoiceChat=async function(){
+  try{if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){let s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}}catch(e){}
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Mở bằng Chrome hoặc APK để dùng giọng nói');return}
+  if(rec)try{rec.abort()}catch(e){}
+  let btn=document.getElementById('voiceBtn'),wave=document.getElementById('micWave'),st=document.getElementById('micStatus');
+  if(btn)btn.classList.add('listening');if(wave)wave.classList.add('show');if(st){st.style.display='block';st.innerText='🎤 Đang nghe... Anh nói đi'}
+  rec=new SR();rec.lang='vi-VN';rec.interimResults=false;
+  rec.onresult=e=>{let t=e.results[0][0].transcript;if(st)st.innerText='✅ Nghe được: '+t;handleVoiceCommand(t,false);showTab('tro-ly')};
+  rec.onerror=e=>{if(st)st.innerText='⚠️ Lỗi micro: '+e.error};
+  rec.onend=()=>{if(btn)btn.classList.remove('listening');if(wave)wave.classList.remove('show');setTimeout(()=>{if(st)st.style.display='none'},1800)};
+  try{rec.start()}catch(e){}
+};
+function startVoiceOrder(){clearOrderForm();startVoiceChat()}
+document.getElementById('voiceBtn').onclick=window.startVoiceChat;
+
+document.getElementById('fCustomer').addEventListener('input',()=>{let v=document.getElementById('fCustomer').value.toLowerCase().trim();let sug=document.getElementById('custSuggest');if(!v){sug.innerHTML='';return}let m=getCustDB().filter(c=>c.name.toLowerCase().includes(v));sug.innerHTML=m.map(c=>`<div class="order" onclick="document.getElementById('fCustomer').value='${c.name}';document.getElementById('fPhone').value='${c.phone}';document.getElementById('custSuggest').innerHTML=''"><b>🏷️ ${c.name}</b> - ${c.phone} ${c.zalo?'💬 Zalo':''}</div>`).join('')});
+document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
+buildPayUI('fPay1','bankBox1','Nhận cọc');
+buildPayUI('fPay2','bankBox2','Thanh toán còn lại');
+let _savedBank=JSON.parse(localStorage.getItem('vl_bank')||'{}');
+if(_savedBank.bank){document.getElementById('shopBank').value=_savedBank.bank;document.getElementById('shopBankNum').value=_savedBank.num||'';document.getElementById('shopBankName').value=_savedBank.name||'Trần Vĩ Lương';document.getElementById('savedBankText').innerText='✅ Đã lưu: '+_savedBank.bank+' - '+(_savedBank.num||'')+' - '+(_savedBank.name||'Trần Vĩ Lương');syncBankToOrder()}
+renderOrders();renderStock();renderCust();renderKhach();updateStats();
+</script>
+</body></html>
